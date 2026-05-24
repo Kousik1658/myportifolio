@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kousik Dhavala — Data Science Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0C0C0E;
+    --bg2: #131316;
+    --bg3: #1A1A1F;
+    --accent: #A8FF78;
+    --accent2: #78FFD6;
+    --text: #F0EFE8;
+    --muted: #6E6E7A;
+    --border: rgba(255,255,255,0.07);
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cabinet Grotesk', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    background: rgba(12,12,14,0.85);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    transition: color 0.2s; letter-spacing: 0.03em;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(168,255,120,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(168,255,120,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-glow {
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,255,120,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 11px;
+    color: var(--accent); letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards;
+  }
+
+  .hero-tag::before {
+    content: ''; width: 24px; height: 1px; background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(56px, 9vw, 110px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.7s ease 0.2s forwards;
+  }
+
+  .hero h1 .line2 { color: var(--accent); }
+
+  .hero-desc {
+    max-width: 520px;
+    font-size: 16px; color: var(--muted);
+    line-height: 1.7; margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.7s ease 0.35s forwards;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s ease 0.45s forwards;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; font-size: 14px; font-weight: 700;
+    border-radius: 6px; text-decoration: none; transition: all 0.2s;
+    font-family: 'Cabinet Grotesk', sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary {
+    background: var(--accent); color: #0C0C0E; border: 2px solid var(--accent);
+  }
+  .btn-primary:hover { background: #78FFD6; border-color: #78FFD6; }
+
+  .btn-ghost {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.25); background: var(--bg3); }
+
+  .hero-stats {
+    position: absolute; right: 4rem; bottom: 4rem;
+    display: flex; flex-direction: column; gap: 1.5rem; text-align: right;
+    opacity: 0; animation: fadeUp 0.7s ease 0.5s forwards;
+  }
+
+  .stat-num {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 36px; font-weight: 700; color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px; color: var(--muted);
+    font-family: var(--mono); letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 3rem;
+  }
+
+  .section-num {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 42px; font-weight: 600;
+    letter-spacing: -0.02em; line-height: 1;
+  }
+
+  /* SKILLS */
+  .skills-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .skill-block {
+    background: var(--bg2);
+    padding: 1.75rem;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .skill-block:hover { background: var(--bg3); }
+
+  .skill-block::after {
+    content: attr(data-index);
+    position: absolute; top: 1rem; right: 1rem;
+    font-family: var(--mono); font-size: 10px;
+    color: var(--border); letter-spacing: 0.1em;
+  }
+
+  .skill-icon-wrap {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: rgba(168,255,120,0.08);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem; font-size: 20px;
+  }
+
+  .skill-block h3 {
+    font-size: 15px; font-weight: 700; margin-bottom: 4px;
+  }
+
+  .skill-block p {
+    font-size: 12px; color: var(--muted);
+    font-family: var(--mono); line-height: 1.5;
+  }
+
+  .skill-bar-wrap {
+    margin-top: 12px;
+    height: 2px; background: rgba(255,255,255,0.06);
+    border-radius: 2px; overflow: hidden;
+  }
+
+  .skill-bar {
+    height: 100%; background: var(--accent);
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* EXPERIENCE */
+  .exp-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .exp-card:hover { border-color: rgba(168,255,120,0.25); }
+
+  .exp-role {
+    font-size: 20px; font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .exp-company {
+    font-size: 13px; color: var(--accent);
+    font-family: var(--mono); margin-bottom: 12px;
+  }
+
+  .exp-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  .exp-date {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    white-space: nowrap; text-align: right;
+  }
+
+  .exp-badge {
+    display: inline-block; margin-top: 8px;
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 11px; font-family: var(--mono);
+    background: rgba(168,255,120,0.1);
+    color: var(--accent); letter-spacing: 0.05em;
+  }
+
+  /* CERTIFICATIONS */
+  .cert-row {
+    display: flex; align-items: center; gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cert-num {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--muted); width: 28px; flex-shrink: 0;
+  }
+
+  .cert-name {
+    font-size: 15px; font-weight: 500; flex: 1;
+  }
+
+  .cert-issuer {
+    font-size: 12px; color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 18px; line-height: 1.7; color: var(--muted);
+  }
+
+  .about-text strong { color: var(--text); }
+
+  .about-details { display: flex; flex-direction: column; gap: 0; }
+
+  .detail-row {
+    display: flex; gap: 1rem;
+    padding: 1rem 0; border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .detail-key {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--muted); letter-spacing: 0.08em;
+    text-transform: uppercase; width: 100px; flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .detail-val { color: var(--text); }
+  .detail-val a { color: var(--accent); text-decoration: none; }
+  .detail-val a:hover { text-decoration: underline; }
+
+  /* CONTACT */
+  .contact-big {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+
+  .contact-big span { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  footer p { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 4px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero-stats { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-card { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KD.portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-tag">OPEN TO INTERNSHIPS &amp; FRESHER ROLES</div>
+
+  <h1>
+    Kousik<br>
+    <span class="line2">Dhavala</span>
+  </h1>
+
+  <p class="hero-desc">
+    Data Science undergrad turning raw data into real decisions.
+    Python · Machine Learning · SQL · Deep Learning.
+  </p>
+
+  <div class="hero-ctas">
+    <a href="mailto:sanyasiraodhavala9@gmail.com" class="btn btn-primary">
+      → Get in touch
+    </a>
+    <a href="https://www.linkedin.com/in/kousikdhavala" target="_blank" class="btn btn-ghost">
+      LinkedIn ↗
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Years building</div>
+    </div>
+    <div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">Certifications</div>
+    </div>
+    <div>
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Tech skills</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Skills</h2>
+  </div>
+  <div class="skills-wrapper reveal">
+    <div class="skill-block" data-index="01">
+      <div class="skill-icon-wrap">🐍</div>
+      <h3>Python</h3>
+      <p>Pandas · NumPy · Scikit-learn</p>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div>
+    </div>
+    <div class="skill-block" data-index="02">
+      <div class="skill-icon-wrap">🧠</div>
+      <h3>Machine Learning</h3>
+      <p>Regression · Classification · Clustering</p>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div>
+    </div>
+    <div class="skill-block" data-index="03">
+      <div class="skill-icon-wrap">🔁</div>
+      <h3>Deep Learning</h3>
+      <p>CNN · RNN · LSTM</p>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div>
+    </div>
+    <div class="skill-block" data-index="04">
+      <div class="skill-icon-wrap">🗄️</div>
+      <h3>SQL</h3>
+      <p>Structured querying · Data extraction</p>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div>
+    </div>
+    <div class="skill-block" data-index="05">
+      <div class="skill-icon-wrap">📊</div>
+      <h3>Data Visualization</h3>
+      <p>Matplotlib · Seaborn · Power BI · Tableau</p>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+    </div>
+    <div class="skill-block" data-index="06">
+      <div class="skill-icon-wrap">🤖</div>
+      <h3>AI / LLMs</h3>
+      <p>Claude · Anthropic API · Prompt engineering</p>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:72%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+
+  <div class="exp-card reveal">
+    <div>
+      <div class="exp-role">Process Mining Intern</div>
+      <div class="exp-company">Celonis</div>
+      <div class="exp-desc">
+        Gained hands-on experience in process mining, exploring variant exposure from the company's perspective and its impact on customer satisfaction metrics. Worked with real enterprise data to surface actionable process insights.
+      </div>
+      <div><span class="exp-badge">Process Mining</span> <span class="exp-badge">Data Analysis</span></div>
+    </div>
+    <div>
+      <div class="exp-date">Nov 2024 – Dec 2024</div>
+      <div class="exp-date" style="margin-top:4px; color: #6E6E7A;">2 months</div>
+    </div>
+  </div>
+
+  <div class="exp-card reveal">
+    <div>
+      <div class="exp-role">B.E. Computer Science (Data Science)</div>
+      <div class="exp-company">Dadi Institute of Engineering &amp; Technology</div>
+      <div class="exp-desc">
+        Final-year undergrad with 2+ years building hands-on projects in EDA, predictive modelling, and deep learning. Obsessed with understanding why patterns exist in data and how to use them to make better decisions.
+      </div>
+      <div><span class="exp-badge">Final Year</span> <span class="exp-badge">Greater Delhi Area</span></div>
+    </div>
+    <div>
+      <div class="exp-date">2021 – 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Certifications</h2>
+  </div>
+
+  <div class="reveal">
+    <div class="cert-row">
+      <span class="cert-num">01</span>
+      <span class="cert-name">Deloitte Australia – Data Analytics Job Simulation</span>
+      <span class="cert-issuer">Deloitte</span>
+    </div>
+    <div class="cert-row">
+      <span class="cert-num">02</span>
+      <span class="cert-name">Introduction to Data Science</span>
+      <span class="cert-issuer">Online</span>
+    </div>
+    <div class="cert-row">
+      <span class="cert-num">03</span>
+      <span class="cert-name">Claude Code in Action</span>
+      <span class="cert-issuer">Anthropic</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">About</h2>
+  </div>
+
+  <div class="about-grid reveal">
+    <div>
+      <p class="about-text">
+        Data has a story to tell — I'm learning to read it.<br><br>
+        I don't just follow tutorials. I <strong>break things, debug them at 2 AM,</strong> and rebuild them until they work. That curiosity pushed me to obsess over one question: <strong>why do patterns exist in data, and how do we use them to make better decisions?</strong><br><br>
+        Looking for Data Science internships or entry-level analyst roles where I can contribute from day one and grow fast.
+      </p>
+    </div>
+    <div class="about-details">
+      <div class="detail-row">
+        <span class="detail-key">Location</span>
+        <span class="detail-val">Greater Delhi Area, India</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Status</span>
+        <span class="detail-val" style="color: #A8FF78;">Open to work ✦</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Open to</span>
+        <span class="detail-val">Internships · Fresher Roles · Collaborations</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Email</span>
+        <span class="detail-val"><a href="mailto:sanyasiraodhavala9@gmail.com">sanyasiraodhavala9@<br>gmail.com</a></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">LinkedIn</span>
+        <span class="detail-val"><a href="https://www.linkedin.com/in/kousikdhavala" target="_blank">kousikdhavala ↗</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="contact-big">
+      Let's work<br>
+      <span>together.</span>
+    </p>
+    <p style="color: var(--muted); max-width: 400px; margin-bottom: 2rem; font-size: 16px;">
+      If you're looking for someone who shows up curious, learns without hand-holding, and ships work they're proud of — reach out.
+    </p>
+    <a href="mailto:sanyasiraodhavala9@gmail.com" class="btn btn-primary" style="font-size: 16px; padding: 14px 32px;">
+      → Say hello
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Kousik Dhavala</p>
+  <p>Built with passion · Open to opportunities</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
